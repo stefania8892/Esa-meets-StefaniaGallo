@@ -261,11 +261,7 @@
       
     }/* CHAPTER 01 — THE THINKING PROCESS / continuous network */:root { --chapter01-footer-h:46px; }body.chapter01-active { min-height:100svh; overflow:hidden; }body.chapter01-active main {
       height:100svh; min-height:100svh; padding-top:var(--header-h); overflow:hidden;
-    }body.chapter01-active .site-footer {
-      position:fixed; inset:auto 0 0; height:var(--chapter01-footer-h); min-height:0;
-      padding:0 clamp(18px,5vw,76px); display:flex; flex-direction:row;
-      align-items:center; justify-content:space-between; gap:14px; z-index:21;
-    }#chapter-1.screen {
+    }body.chapter01-active .site-footer, body.chapter02-active .site-footer { position:relative; inset:auto; height:auto; min-height:48px; }#chapter-1.screen {
       box-sizing:border-box;
       height:calc(100svh - var(--header-h) - var(--chapter01-footer-h));
       min-height:0; padding:clamp(18px,2.7vh,30px) clamp(22px,5.4vw,82px) 18px;
@@ -290,10 +286,7 @@
     }@media (max-width:680px) {
       :root { --header-h:64px; --chapter01-footer-h:42px; }
       body.chapter01-active main { height:100svh; min-height:100svh; padding-top:var(--header-h); }
-      body.chapter01-active .site-footer {
-        height:var(--chapter01-footer-h); padding:0 14px; gap:8px;
-        font-size:7px; letter-spacing:.06em;
-      }
+      body.chapter01-active .site-footer, body.chapter02-active .site-footer { position:relative; inset:auto; height:auto; min-height:48px; }
       body.chapter01-active .site-footer span:last-child { text-align:right; }
       #chapter-1.screen {
         height:calc(100svh - var(--header-h) - var(--chapter01-footer-h));
@@ -834,67 +827,120 @@
 }/* MENU — right-side editorial drawer */@keyframes drawerRowReveal {
   from { opacity:.72; transform:translateX(24px); }
   to { opacity:1; transform:translateX(0); }
-}/* GLOBAL viewport fit: no page or panel scrolling */html, body {
-  width:100%; height:100%; min-height:0;
-  overflow:hidden !important;
-  overscroll-behavior:none;
-}body { position:relative; }main {
-  position:absolute; inset:68px 0 42px;
-  width:100%; height:auto; min-height:0; overflow:hidden;
-}.screen {
-  position:absolute; inset:0;
-  width:100%; height:100%; min-height:0; max-height:100%;
-  box-sizing:border-box; overflow:hidden;
-  padding:14px clamp(18px,5vw,76px) 10px;
-}.screen.active { display:block; }#overview.active { display:flex; }#closing.active .closing-screen { width:100%; height:100%; min-height:0; display:flex; flex-direction:column; justify-content:center; }#closing .about-strip { margin-top:clamp(12px,2vh,24px); }@media (max-width:760px) {
-  .screen { padding-left:16px; padding-right:16px; }
-  
-  
-  
-  
-  
-  
-  
-  
-}@media (max-width:560px) {
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  #closing .closing-screen h1 { font-size:clamp(1.8rem,7vw,2.5rem); line-height:1; margin:8px 0 10px; }
-  #closing .closing-screen .closing-copy { font-size:8px; line-height:1.25; }
-  #closing .contact-line { margin-top:8px; padding-top:7px; gap:8px; font-size:6px; }
-  #closing .about-strip { margin-top:8px; padding-top:7px; display:block; }
-  #closing .about-strip p { font-size:7px; line-height:1.2; margin-top:4px; }
-}/* Drawer diagonal geometry — coloured panel and image each occupy one half */@media (max-height:760px) and (min-width:561px) {
+}/* GLOBAL PAGE STRUCTURE — scrollable document flow with persistent navigation */
+html {
+  width:100%;
+  min-height:100%;
+  height:auto;
+  overflow-x:hidden;
+  overflow-y:auto;
+  scroll-behavior:smooth;
+  overscroll-behavior-y:auto;
+}
+body {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  min-height:100svh;
+  height:auto;
+  margin:0;
+  overflow-x:hidden;
+  overflow-y:visible;
+}
+.topbar {
+  position:fixed;
+  inset:0 0 auto;
+  z-index:30;
+}
+main {
+  position:relative;
+  inset:auto;
+  flex:1 0 auto;
+  width:100%;
+  height:auto;
+  min-height:calc(100svh - var(--header-h,68px) - var(--footer-h,42px));
+  margin:0;
+  padding:var(--header-h,68px) 0 0;
+  overflow:visible;
+  box-sizing:border-box;
+}
+.screen {
+  display:none;
+  position:relative;
+  inset:auto;
+  width:100%;
+  height:auto;
+  min-height:calc(100svh - var(--header-h,68px) - var(--footer-h,42px));
+  max-height:none;
+  padding:clamp(20px,3.2vh,34px) clamp(30px,6vw,92px) 30px;
+  overflow:visible;
+  box-sizing:border-box;
+}
+.screen.active {
+  display:block;
+}
+.site-footer {
+  position:relative;
+  inset:auto;
+  z-index:31;
+  display:flex;
+  flex:0 0 auto;
+  width:100%;
+  min-height:var(--footer-h,42px);
+  height:auto;
+  margin-top:auto;
+  padding:10px clamp(22px,5vw,76px);
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  box-sizing:border-box;
+  background:rgba(16,27,43,.96);
+  backdrop-filter:blur(12px);
+}
+#overview.active {
+  display:flex;
+  flex-direction:column;
+}
+#closing.active {
+  display:flex;
+  align-items:center;
+}
+#closing.active .closing-screen {
+  width:100%;
+  height:auto;
+  min-height:calc(100svh - var(--header-h,68px) - var(--footer-h,42px));
+  display:grid;
+  align-content:center;
+  box-sizing:border-box;
+}
+@media (max-width:1000px) {
+  :root { --footer-h:0px; }
+  main {
+    min-height:calc(100svh - var(--header-h,68px));
+  }
+  .screen {
+    min-height:calc(100svh - var(--header-h,68px));
+    padding:30px clamp(22px,5vw,52px) 42px;
+  }
+  .site-footer {
+    min-height:48px;
+    padding:14px 5vw;
+  }
+}
+@media (max-width:680px) {
+  .screen {
+    min-height:calc(100svh - var(--header-h,64px));
+    padding:100px 23px 42px;
+  }
+  .site-footer {
+    flex-direction:column;
+    align-items:flex-start;
+    padding:18px 23px;
+  }
+  .site-footer span:last-child { text-align:left; }
+}
+/* Drawer diagonal geometry — coloured panel and image each occupy one half */@media (max-height:760px) and (min-width:561px) {
   
   
   
@@ -1774,6 +1820,7 @@ body:has(#home.active) .site-footer {
 
 /* CHAPTER 04 — OUTCOMES / end-to-end delivery timeline */
 #chapter-4.screen.active {
+  padding-top:calc(var(--header-h,68px) + 18px) !important;
   display:flex;
   flex-direction:column;
   align-items:stretch;
@@ -1879,8 +1926,8 @@ body:has(#home.active) .site-footer {
   #chapter-4 .outcomes-process { font-size:7px; letter-spacing:.04em; }
   #chapter-4 .outcomes-closing { margin-top:18px; }
 }
-@media (max-width:680px) {
-  #chapter-4.screen { overflow-y:auto; }
+@media (max-width:760px) {
+  #chapter-4.screen { overflow:visible; }
   #chapter-4 .outcomes-content { margin-top:16px; padding-bottom:24px; }
   #chapter-4 .outcomes-intro { margin:0 0 28px; }
   #chapter-4 .outcomes-intro p { font-size:13px; line-height:1.55; }
@@ -1972,7 +2019,7 @@ body:has(#home.active) .site-footer {
   #chapter-4 .outcomes-timeline { column-gap:12px; }
   #chapter-4 .outcomes-closing { margin-top:16px; }
 }
-@media (max-width:680px) {
+@media (max-width:760px) {
   #chapter-4 .chapter-heading-row {
     align-items:flex-start;
     gap:8px;
@@ -2085,7 +2132,7 @@ body:has(#home.active) .site-footer {
     font-size:11.5px;
   }
 }
-@media (max-width:680px) {
+@media (max-width:760px) {
   #chapter-4 .outcomes-content { padding-right:0; }
   #chapter-4 .outcomes-timeline {
     grid-template-columns:minmax(0,1fr);
@@ -2121,7 +2168,7 @@ body:has(#home.active) .site-footer {
 
 
 /* OUTCOMES — balanced composition within the chapter viewport */
-@media (min-width:681px) {
+@media (min-width:761px) {
   #chapter-4 .outcomes-content {
     box-sizing:border-box;
     display:flex;
@@ -2186,7 +2233,7 @@ body:has(#home.active) .site-footer {
   #chapter-4 .outcomes-marker { top:-62px; }
   #chapter-4 .outcomes-closing { max-width:860px; }
 }
-@media (max-width:680px) {
+@media (max-width:760px) {
   #chapter-4 .outcomes-content {
     box-sizing:border-box;
     width:100%;
@@ -2226,12 +2273,12 @@ body:has(#home.active) .site-footer {
 
 
 /* OUTCOMES — expanded viewport composition */
-@media (min-width:681px) {
+@media (min-width:761px) {
   /* Match the HOW I THINK chapter shell so its bottom-anchored accent uses the same viewport edge. */
   #chapter-4.screen.active {
     box-sizing:border-box;
-    height:calc(100svh - var(--header-h) - var(--chapter01-footer-h));
-    min-height:0;
+    height:auto;
+    min-height:calc(100svh - var(--header-h) - var(--chapter01-footer-h));
   }
   #chapter-4 .outcomes-content {
     box-sizing:border-box;
@@ -2329,7 +2376,7 @@ body:has(#home.active) .site-footer {
   }
   #chapter-4 .outcomes-closing { font-size:15px; }
 }
-@media (max-width:680px) {
+@media (max-width:760px) {
   #chapter-4 .outcomes-content {
     box-sizing:border-box;
     display:flex;
@@ -2375,7 +2422,7 @@ body:has(#home.active) .site-footer {
 
 
 /* OUTCOMES — restore single-column milestone blocks and align intro with chapter heading */
-@media (min-width:681px) {
+@media (min-width:761px) {
   #chapter-4 .outcomes-content {
     width:100%;
     max-width:1440px;
@@ -2434,7 +2481,7 @@ body:has(#home.active) .site-footer {
     text-align:center;
   }
 }
-@media (max-width:680px) {
+@media (max-width:760px) {
   #chapter-4 .outcomes-milestone-content {
     display:block;
     height:auto;
@@ -2443,7 +2490,7 @@ body:has(#home.active) .site-footer {
 
 
 /* OUTCOMES — horizontal numbered progress timeline */
-@media (min-width:681px) {
+@media (min-width:761px) {
   #chapter-4 .outcomes-timeline {
     position:relative;
     isolation:isolate;
@@ -2471,7 +2518,7 @@ body:has(#home.active) .site-footer {
     padding-top:clamp(10px,1.2vh,14px);
   }
 }
-@media (max-width:680px) {
+@media (max-width:760px) {
   #chapter-4 .outcomes-timeline {
     position:relative;
   }
@@ -2497,7 +2544,7 @@ body:has(#home.active) .site-footer {
 
 
 /* OUTCOMES — filled numbered milestone badges; no connecting rule */
-@media (min-width:681px) {
+@media (min-width:761px) {
   #chapter-4 .outcomes-timeline {
     padding-top:clamp(78px,10vh,104px);
   }
@@ -2521,7 +2568,7 @@ body:has(#home.active) .site-footer {
     letter-spacing:.04em;
   }
 }
-@media (max-width:680px) {
+@media (max-width:760px) {
   #chapter-4 .outcomes-marker {
     position:absolute;
     top:0;
@@ -2581,8 +2628,8 @@ body:has(#home.active) .site-footer {
   letter-spacing:-.025em;
 }
 #chapter-5 .why-esa-columns {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  display:flex;
+  flex-direction:column;
   gap:clamp(22px,3vw,44px);
   align-items:start;
   flex:1 1 auto;
@@ -2651,7 +2698,7 @@ body:has(#home.active) .site-footer {
   #chapter-5 .why-esa-columns {gap:20px}
   #chapter-5 .why-esa-point p {font-size:10px;line-height:1.32}
 }
-@media (max-width:680px) {
+@media (max-width:760px) {
   #chapter-5.screen.active {
     height:auto;
     min-height:calc(100svh - var(--header-h,64px) - var(--footer-h,42px));
@@ -2692,8 +2739,8 @@ body:has(#home.active) .site-footer {
 /* WHY ESA — equal editorial frames and shared milestone rows */
 @supports (grid-template-rows: subgrid) {
   #chapter-5 .why-esa-columns {
-    display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    display:flex;
+    flex-direction:column;
     grid-template-rows:repeat(5,auto);
     align-items:stretch;
     gap:0 clamp(22px,3vw,44px);
@@ -2726,8 +2773,8 @@ body:has(#home.active) .site-footer {
 }
 @supports not (grid-template-rows: subgrid) {
   #chapter-5 .why-esa-columns {
-    display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    display:flex;
+    flex-direction:column;
     align-items:stretch;
   }
   #chapter-5 .why-esa-column {
@@ -2849,8 +2896,8 @@ body:has(#home.active) .site-footer {
   min-height:0;
 }
 #chapter-5 .why-esa-columns {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  display:flex;
+  flex-direction:column;
   align-items:stretch;
   align-content:stretch;
   flex:1 1 auto;
@@ -3001,14 +3048,14 @@ body:has(#home.active) .site-footer {
 #chapter-5 .why-esa-contact-cta { margin-top:12px; }
 @media (min-width:681px) {
   #chapter-5.screen.active {
-    height:calc(100svh - var(--header-h) - var(--chapter01-footer-h));
+    height:auto;
     min-height:0;
-    overflow:hidden;
+    overflow:visible;
     box-sizing:border-box;
   }
   #chapter-5 .why-esa-columns {
-    display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    display:flex;
+    flex-direction:column;
     gap:clamp(24px,3vw,42px);
     min-height:0;
     align-items:start;
@@ -3018,9 +3065,9 @@ body:has(#home.active) .site-footer {
 }
 @media (max-width:680px) {
   #chapter-5.screen.active {
-    height:calc(100svh - var(--header-h,64px) - var(--chapter01-footer-h,42px));
+    height:auto;
     min-height:0;
-    overflow:hidden;
+    overflow:visible;
     padding-bottom:0;
     box-sizing:border-box;
   }
@@ -3029,17 +3076,17 @@ body:has(#home.active) .site-footer {
     min-height:0;
     margin-top:8px;
     padding:0 14px;
-    overflow:hidden;
+    overflow:visible;
   }
   #chapter-5 .why-esa-intro { margin-bottom:10px; }
   #chapter-5 .why-esa-intro h2 { font-size:22px; }
   #chapter-5 .why-esa-columns {
-    display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    display:flex;
+    flex-direction:column;
     gap:12px;
     min-height:0;
     height:auto;
-    overflow:hidden;
+    overflow:visible;
   }
   #chapter-5 .why-esa-column { min-width:0; padding:0; }
   #chapter-5 .why-esa-image { margin-bottom:7px; }
@@ -3126,7 +3173,7 @@ body:has(#home.active) .site-footer {
   text-transform:none;
   line-height:1;
 }
-@media (max-width:680px) {
+@media (max-width:760px) {
   #chapter-1 .chapter-foundation-title,
   #chapter-2 .chapter-foundation-title,
   #chapter-4 .chapter-foundation-title,
@@ -3138,27 +3185,25 @@ body:has(#home.active) .site-footer {
 <style id="outcomes-title-single-line-desktop">
 /* Keep the complete OUTCOMES chapter heading on one line on desktop.
    The existing typography is unchanged; narrower layouts retain natural wrapping. */
-@media (min-width:1001px) {
-  #chapter-4 .chapter-heading-row {
-    justify-content:flex-start;
-  }
-  #chapter-4 .chapter-foundation-title {
-    flex:0 0 auto;
-    width:max-content;
-    max-width:none;
-    white-space:nowrap;
-  }
-  #chapter-4 .chapter-next-link {
-    margin-left:auto;
-  }
+/* OUTCOMES — let the title use the space left by NEXT: WHY ESA.
+   It stays on one line when it fits and wraps naturally before colliding. */
+#chapter-4 .chapter-heading-row {
+  align-items:flex-start;
+  justify-content:space-between;
+  min-width:0;
 }
-@media (max-width:1000px) {
-  #chapter-4 .chapter-foundation-title {
-    width:auto;
-    max-width:100%;
-    white-space:normal;
-    flex:1 1 auto;
-  }
+#chapter-4 .chapter-foundation-title {
+  flex:0 1 auto;
+  width:auto;
+  min-width:0;
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:normal;
+  text-wrap:pretty;
+}
+#chapter-4 .chapter-next-link {
+  flex:0 0 auto;
+  margin-left:auto;
 }
 </style>
 </head>
@@ -3184,7 +3229,7 @@ body:has(#home.active) .site-footer {
 <div class="home-identity">
 <p class="home-name">I'm Stefania Gallo</p>
 <p class="home-role">CANDIDATE FOR DIGITAL SERVICES OPERATIONS COORDINATOR</p>
-<p class="home-intro">I connect technology, people and priorities to make complex digital operations work.</p><p class="home-closing">I'm ready for my next mission.</p>
+<p class="home-intro">I bring structure to complex digital operations, connecting people, priorities and technical activities to keep delivery moving.</p><p class="home-closing">I'm ready for my next mission.</p>
 </div>
 </div>
 <div class="home-cta-wrap">
@@ -3312,6 +3357,7 @@ body:has(#home.active) .site-footer {
 <section aria-label="Chapter 05 — WHY ESA" class="screen" id="chapter-5">
 <div class="chapter-heading-row">
 <h1 class="chapter-foundation-title">WHY ESA</h1>
+<a aria-label="Next: contact Stefania by email" class="chapter-next-link" href="mailto:gallostefania9@gmail.com?subject=Hello%20Stefania!%20This%20is%20ESA">NEXT: CONTACT <span aria-hidden="true">→</span></a>
 </div>
 <div class="why-esa-content">
 <div class="why-esa-columns"><div aria-hidden="true" class="why-esa-divider"></div>
@@ -3357,7 +3403,7 @@ body:has(#home.active) .site-footer {
 </main>
 <footer class="site-footer">
 <span>STEFANIA GALLO · ESA DIGITAL PORTFOLIO</span>
-<span><button class="back-link" data-go="closing">GET IN TOUCH</button> · TURNING COMPLEXITY INTO COORDINATED ACTION</span>
+<span><a class="back-link" href="mailto:gallostefania9@gmail.com?subject=Hello%20Stefania!%20This%20is%20ESA">GET IN TOUCH</a> · TURNING COMPLEXITY INTO COORDINATED ACTION</span>
 </footer>
 <script>
 (() => {
@@ -3429,9 +3475,13 @@ document.querySelectorAll('img[data-esa-logo="shared"]').forEach((logo) => {
 });
 </script>
 <style id="chapter-title-accent-and-position-refinement">/* GLOBAL CHAPTER HEADERS — shared geometry, section-specific accent colours */
-body:has(#chapter-1.active) #chapter-1.screen,
-body:has(#chapter-2.active) #chapter-2.screen,
-body:has(#chapter-4.active) #chapter-4.screen,
+body:has(#chapter-1.active) #chapter-1.screen {
+  /* Match the chapter title's top inset to the SYSTEMS chapter across viewport sizes. */
+  padding-top:clamp(14px,2.2vh,24px) !important;
+}
+body:has(#chapter-4.active) #chapter-4.screen {
+  padding-top:calc(var(--header-h,68px) + 18px) !important;
+}
 body:has(#chapter-5.active) #chapter-5.screen {
   padding-top:clamp(18px,2.7vh,30px);
   padding-left:clamp(22px,5.4vw,82px);
@@ -3497,10 +3547,14 @@ body:has(#chapter-2.active) .topbar-note,
 body:has(#chapter-4.active) .topbar-note,
 body:has(#chapter-5.active) .topbar-note { display:none; }
 
-@media (max-width:680px) {
-  body:has(#chapter-1.active) #chapter-1.screen,
-  body:has(#chapter-2.active) #chapter-2.screen,
-  body:has(#chapter-4.active) #chapter-4.screen,
+@media (max-width:760px) {
+  body:has(#chapter-1.active) #chapter-1.screen {
+    /* Keep the same compact top inset used by the other chapter layouts on narrow screens. */
+    padding-top:12px !important;
+  }
+  body:has(#chapter-4.active) #chapter-4.screen {
+    padding-top:calc(var(--header-h,64px) + 18px) !important;
+  }
   body:has(#chapter-5.active) #chapter-5.screen {
     padding-top:12px;
     padding-left:17px;
@@ -3520,7 +3574,32 @@ body:has(#chapter-5.active) .topbar-note { display:none; }
 }
 
 /* Shared chapter accent geometry — all four chapter triangles use HOW I THINK as the dimensional reference. */
-#chapter-1.screen::before,
+/* HOW I THINK — chapter-local decorative triangle, layered above the image. */
+#chapter-1.screen {
+  position:relative;
+  isolation:isolate;
+}
+#chapter-1.screen::before {
+  content:"";
+  position:absolute;
+  z-index:2;
+  right:0;
+  bottom:0;
+  box-sizing:border-box;
+  width:clamp(105px,13vw,205px);
+  height:clamp(175px,38vh,340px);
+  background:#FBAB18;
+  clip-path:polygon(100% 0,100% 100%,0 100%);
+  pointer-events:none;
+}
+#chapter-1 .ch01-visual {
+  position:relative;
+  z-index:1;
+}
+#chapter-1 .ch01-visual img {
+  position:relative;
+  z-index:1;
+}
 #chapter-2.screen::before,
 #chapter-4.screen::before,
 #chapter-5.screen::before {
@@ -3535,12 +3614,11 @@ body:has(#chapter-5.active) .topbar-note { display:none; }
   clip-path:polygon(100% 0,100% 100%,0 100%);
   pointer-events:none;
 }
-#chapter-1.screen::before { background:#FBAB18; }
 #chapter-2.screen::before { background:#009BDB; }
 #chapter-4.screen::before { background:#00AE9D; }
 #chapter-5.screen::before { background:#ED1B2F; }
 
-@media (max-width:680px) {
+@media (max-width:760px) {
   #chapter-1.screen::before,
   #chapter-2.screen::before,
   #chapter-4.screen::before,
@@ -3550,21 +3628,31 @@ body:has(#chapter-5.active) .topbar-note { display:none; }
   }
 }
 
-/* SYSTEMS shell: retain only the activation, shared chrome and viewport rules required by portfolio navigation. */
-:root { --chapter02-footer-h:42px; }
+/* SYSTEMS — fixed-viewport composition, with the footer reserved in the viewport. */
+:root { --chapter02-footer-h:48px; }
 @media (max-width:1000px) and (min-width:681px) {
-  :root { --chapter02-footer-h:44px; }
+  :root { --chapter02-footer-h:48px; }
 }
 body.chapter02-active {
+  display:flex;
+  flex-direction:column;
   height:100svh;
   min-height:100svh;
+  max-height:100svh;
+  overflow:hidden;
 }
 body.chapter02-active main {
+  position:relative;
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
   box-sizing:border-box;
-  height:100svh;
-  min-height:100svh;
-  padding-top:var(--header-h);
-  overflow:visible;
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:calc(100svh - var(--chapter02-footer-h));
+  padding:var(--header-h) 0 0;
+  overflow:hidden;
 }
 body.chapter02-active .topbar {
   display:flex;
@@ -3574,17 +3662,17 @@ body.chapter02-active .topbar {
   z-index:30;
 }
 body.chapter02-active .site-footer {
+  position:relative;
+  inset:auto;
   display:flex;
-  position:fixed;
-  z-index:31;
-  inset:auto 0 0;
+  flex:0 0 var(--chapter02-footer-h);
+  width:100%;
   height:var(--chapter02-footer-h);
-  min-height:0;
-  padding:0 clamp(18px,5vw,76px);
-  flex-direction:row;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
+  min-height:var(--chapter02-footer-h);
+  max-height:var(--chapter02-footer-h);
+  margin-top:auto;
+  overflow:hidden;
+  box-sizing:border-box;
 }
 #chapter-2.screen {
   display:none;
@@ -3593,49 +3681,57 @@ body.chapter02-active .site-footer {
 body.chapter02-active #chapter-2.screen,
 body.chapter02-active #chapter-2.screen.active {
   display:flex;
+  flex:1 1 auto;
   flex-direction:column;
   align-items:stretch;
+  justify-content:flex-start;
   box-sizing:border-box;
-  height:calc(100svh - var(--header-h) - var(--chapter02-footer-h));
+  width:100%;
+  height:100%;
   min-height:0;
-  padding:clamp(18px,2.7vh,30px) clamp(22px,5.4vw,82px) 18px;
-  gap:clamp(16px,2.3vh,25px);
-  overflow:auto;
+  max-height:100%;
+  padding:clamp(14px,2.2vh,24px) clamp(22px,5.4vw,82px) 12px;
+  gap:clamp(10px,1.5vh,16px);
+  overflow:hidden;
+}
+@media (max-width:1000px) and (min-width:681px) {
+  body.chapter02-active #chapter-2.screen,
+  body.chapter02-active #chapter-2.screen.active {
+    padding:clamp(12px,1.8vh,18px) clamp(20px,4vw,44px) 10px;
+    gap:clamp(8px,1.2vh,12px);
+  }
 }
 @media (max-width:680px) {
-  :root { --chapter02-footer-h:42px; }
+  :root { --chapter02-footer-h:48px; }
   body.chapter02-active {
-    height:auto;
-    min-height:100svh;
-  }
-  body.chapter02-active main {
     height:100svh;
     min-height:100svh;
-    padding-top:var(--header-h);
-    padding-bottom:var(--chapter02-footer-h);
+    max-height:100svh;
   }
-  body.chapter02-active .site-footer {
-    height:var(--chapter02-footer-h);
-    padding:0 12px;
-    gap:7px;
-    font-size:6.8px;
-    letter-spacing:.045em;
-  }
-  body.chapter02-active #chapter-2.screen {
+  body.chapter02-active main {
+    flex:1 1 auto;
     height:auto;
-    min-height:calc(100svh - var(--header-h) - var(--chapter02-footer-h));
-    padding:16px 16px 28px;
-    gap:20px;
-    overflow:visible;
+    min-height:0;
+    max-height:calc(100svh - var(--chapter02-footer-h));
+    padding-top:var(--header-h);
+    padding-bottom:0;
+  }
+  body.chapter02-active #chapter-2.screen,
+  body.chapter02-active #chapter-2.screen.active {
+    flex:1 1 auto;
+    height:100%;
+    min-height:0;
+    max-height:100%;
+    padding:10px 16px 8px;
+    gap:clamp(7px,1.2vh,12px);
+    overflow:hidden;
   }
 }
-
-/* PHASE 1 — normalize the external main geometry for OUTCOMES and WHY ESA. */
-body:has(#chapter-4.active) main,
-body:has(#chapter-5.active) main {
-  height:100svh;
-  min-height:100svh;
-  padding-top:var(--header-h);
+/* PHASE 1 — OUTCOMES retains its approved document-height behaviour. */
+body:has(#chapter-4.active) main {
+  height:auto;
+  min-height:0;
+  padding-top:0;
 }
 
 
@@ -3644,12 +3740,14 @@ body:has(#chapter-5.active) main {
   position:relative;
   z-index:1;
   display:flex;
-  flex:1 0 auto;
+  flex:0 0 auto;
   flex-direction:column;
   align-items:stretch;
-  gap:clamp(10px,1.45vh,16px);
+  gap:0;
   width:100%;
   min-width:0;
+  min-height:0;
+  margin-top:clamp(12px,1.7vh,18px);
 }
 #chapter-2 .ch02-columns {
   display:grid;
@@ -3742,7 +3840,7 @@ body:has(#chapter-5.active) main {
 #chapter-2 .ch02-editorial {
   flex:0 0 auto;
   gap:0;
-  margin-top:clamp(22px,3.2vh,34px);
+  margin-top:clamp(12px,1.7vh,18px);
 }
 #chapter-2 .ch02-columns {
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -3857,8 +3955,8 @@ body:has(#chapter-5.active) main {
   font-size:clamp(16.5px,1.375vw,19.8px);
 }
 #chapter-2 .ch02-editorial {
-  margin-top:clamp(16px,2.1vh,22px);
-  gap:clamp(12px,1.6vh,16px);
+  margin-top:clamp(12px,1.7vh,18px);
+  gap:0;
 }
 @media (max-width:1000px) and (min-width:681px) {
   #chapter-2 .ch02-subheading {
@@ -3917,24 +4015,29 @@ body:has(#chapter-5.active) main {
 /* CHAPTER 02 — responsive technical illustration */
 #chapter-2 .ch02-user-illustration {
   display:block;
-  width:82%;
-  max-width:1100px;
-  height:auto;
-  margin:18px auto 0;
+  width:auto;
+  height:clamp(88px,22svh,205px);
+  max-width:82%;
+  max-height:clamp(88px,22svh,205px);
+  margin:clamp(8px,1.3vh,14px) auto 0;
   object-fit:contain;
+  object-position:center;
+  flex:0 1 auto;
 }
 
 @media (max-width:1000px) and (min-width:681px) {
   #chapter-2 .ch02-user-illustration {
-    width:78%;
-    max-width:900px;
+    height:clamp(82px,19svh,165px);
+    max-height:clamp(82px,19svh,165px);
+    max-width:78%;
   }
 }
 
 @media (max-width:680px) {
   #chapter-2 .ch02-user-illustration {
-    width:60%;
-    max-width:420px;
+    height:clamp(62px,13svh,112px);
+    max-height:clamp(62px,13svh,112px);
+    max-width:60%;
   }
 }
 </style><style>
@@ -3948,8 +4051,8 @@ body:has(#chapter-5.active) main {
 }
 #chapter-5 .why-esa-columns {
   position:relative;
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  display:flex;
+  flex-direction:column;
   align-items:stretch;
   flex:1 1 0%;
   min-height:0;
@@ -4089,92 +4192,216 @@ body:has(#chapter-5.active) main {
 })();
 </script>
 <style id="why-esa-phase3-vertical-layout">
-/* WHY ESA — Phase 3: reserve real space for the heading, columns, conclusion and CTA. */
-@media (min-width:681px) {
-  /* The shared main element is absolutely inset between the fixed header and footer.
-     Let those insets, rather than a second viewport-height declaration, define its height. */
+/* WHY ESA — preserve the compact composition when it fits; grow the page when it does not. */
+body:has(#chapter-5.active) {
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+body:has(#chapter-5.active) main {
+  box-sizing:border-box;
+  height:auto;
+  min-height:calc(100svh - var(--footer-h,42px));
+  padding-top:var(--header-h,68px);
+  overflow:visible;
+}
+body:has(#chapter-5.active) #chapter-5.screen.active {
+  display:flex;
+  box-sizing:border-box;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+  height:auto;
+  min-height:calc(100svh - var(--header-h,68px) - var(--footer-h,42px));
+  max-height:none;
+  padding-top:clamp(18px,2.7vh,30px);
+  padding-bottom:12px;
+  overflow:visible;
+}
+#chapter-5 > .chapter-heading-row {
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:space-between;
+  gap:clamp(12px,2vw,28px);
+  width:100%;
+  min-width:0;
+  min-height:34px;
+  margin:0;
+  position:relative;
+  z-index:2;
+  visibility:visible;
+}
+#chapter-5 > .chapter-heading-row .chapter-foundation-title {
+  display:block;
+  flex:0 1 auto;
+  min-width:0;
+  margin:0;
+  line-height:1;
+  color:#ED1B2F;
+}
+#chapter-5 > .chapter-heading-row .chapter-next-link {
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  gap:7px;
+  margin:0 0 0 auto;
+  color:var(--mineral);
+  font:500 10px/1 var(--mono);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  text-decoration:none;
+  visibility:visible;
+}
+#chapter-5 > .why-esa-content {
+  display:flex;
+  flex:1 0 auto;
+  flex-direction:column;
+  justify-content:flex-start;
+  min-height:0;
+  height:auto;
+  box-sizing:border-box;
+  margin:clamp(8px,1.2vh,14px) auto 0;
+  overflow:visible;
+}
+#chapter-5 .why-esa-columns {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:start;
+  align-content:start;
+  flex:0 0 auto;
+  min-height:0;
+  height:auto;
+  margin:0;
+  gap:clamp(24px,3vw,44px);
+  overflow:visible;
+}
+#chapter-5 .why-esa-column {
+  display:flex;
+  flex-direction:column;
+  align-self:start;
+  min-width:0;
+  min-height:0;
+  height:auto;
+  overflow:visible;
+}
+#chapter-5 .why-esa-image {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:2.65 / 1;
+  object-fit:cover;
+  margin:0 0 10px;
+}
+#chapter-5 .why-esa-final-statement {
+  flex:0 0 auto;
+  margin:clamp(12px,1.8vh,20px) auto 0;
+}
+#chapter-5 .why-esa-contact-cta {
+  display:block;
+  flex:0 0 auto;
+  align-self:center;
+  margin:10px auto 0;
+  position:relative;
+  z-index:2;
+}
+/* The footer joins the document flow only while WHY ESA is active, so it cannot cover the CTA. */
+body:has(#chapter-5.active) .site-footer {
+  position:relative;
+  inset:auto;
+  height:var(--footer-h,42px);
+  min-height:var(--footer-h,42px);
+}
+@media (max-width:1000px) and (min-width:681px) {
   body:has(#chapter-5.active) main {
-    height:auto;
-    min-height:0;
-    padding-top:0;
-    box-sizing:border-box;
+    min-height:calc(100svh - var(--header-h,68px) - var(--footer-h,0px));
   }
-  #chapter-5.screen.active {
-    display:flex;
-    flex-direction:column;
-    align-items:stretch;
-    height:100%;
-    min-height:0;
-    max-height:100%;
-    box-sizing:border-box;
-    overflow:visible;
+  body:has(#chapter-5.active) #chapter-5.screen.active {
+    min-height:calc(100svh - var(--header-h,68px) - var(--footer-h,0px));
+  }
+  body:has(#chapter-5.active) .site-footer {
+    height:auto;
+    min-height:48px;
+  }
+}
+@media (max-width:680px) {
+  body:has(#chapter-5.active) main {
+    min-height:calc(100svh - var(--header-h,64px));
+  }
+  body:has(#chapter-5.active) #chapter-5.screen.active {
+    min-height:calc(100svh - var(--header-h,64px));
+    padding:12px 17px 18px;
   }
   #chapter-5 > .chapter-heading-row {
-    flex:0 0 auto;
+    min-height:30px;
+    gap:10px;
+  }
+  #chapter-5 > .chapter-heading-row .chapter-foundation-title {
+    flex:1 1 auto;
+    font-size:clamp(1.35rem,6vw,2.2rem);
+  }
+  #chapter-5 > .chapter-heading-row .chapter-next-link {
+    font-size:clamp(7px,2vw,9px);
+    letter-spacing:.07em;
+    gap:4px;
   }
   #chapter-5 > .why-esa-content {
-    display:flex;
-    flex:1 1 auto;
-    flex-direction:column;
-    min-height:0;
-    height:auto;
-    box-sizing:border-box;
+    flex:0 0 auto;
+    margin:8px auto 0;
+    padding:0;
   }
   #chapter-5 .why-esa-columns {
-    display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    display:flex;
+    flex:0 0 auto;
+    flex-direction:column;
     align-items:stretch;
-    flex:1 1 0%;
-    min-height:0;
-    height:auto;
-    margin:0;
+    gap:26px;
   }
   #chapter-5 .why-esa-column {
     min-width:0;
     min-height:0;
     height:auto;
-    align-self:stretch;
+    padding:0;
   }
-  #chapter-5 .why-esa-closing {
-    flex:0 0 auto;
-    min-height:max-content;
-  }
-  #chapter-5 .why-esa-contact-cta {
-    display:block;
-    flex:0 0 auto;
-    align-self:center;
-    margin:10px auto 0;
-    position:relative;
-    z-index:2;
-  }
-}
-@media (max-width:680px) {
-  /* Mobile remains a natural, vertically scrolling reading flow. */
-  #chapter-5.screen.active {
-    height:auto;
-    max-height:none;
-    min-height:calc(100svh - var(--header-h,64px) - var(--footer-h,42px));
-    overflow:visible;
-  }
-  #chapter-5 > .why-esa-content {
-    display:flex;
-    flex:none;
-    min-height:0;
-    height:auto;
-  }
-  #chapter-5 .why-esa-columns {
-    display:flex;
-    flex:0 0 auto;
-    flex-direction:column;
-    align-items:stretch;
-    height:auto;
-    min-height:0;
-  }
-  #chapter-5 .why-esa-closing,
-  #chapter-5 .why-esa-contact-cta {
-    flex:0 0 auto;
-  }
+  #chapter-5 .why-esa-final-statement { margin-top:12px; }
+  #chapter-5 .why-esa-contact-cta { margin:8px auto 0; }
 }
 </style>
+
+
+<style id="global-footer-viewport-restoration">
+/* Restore the global footer to its original viewport-anchored position. */
+body:not(.index-active) .site-footer {
+  display:flex;
+  position:fixed;
+  z-index:31;
+  inset:auto 0 0;
+  width:100%;
+  height:var(--footer-h,42px);
+  min-height:var(--footer-h,42px);
+  max-height:var(--footer-h,42px);
+  margin:0;
+  box-sizing:border-box;
+  overflow:visible;
+}
+body:has(#home.active) .site-footer { display:none; }
+.site-footer a.back-link {
+  display:inline;
+  padding:0;
+  border:0;
+  background:none;
+  color:var(--lime);
+  font:inherit;
+  letter-spacing:inherit;
+  text-transform:inherit;
+  text-decoration:none;
+  cursor:pointer;
+}
+.site-footer a.back-link:hover,
+.site-footer a.back-link:focus-visible { color:var(--lime); text-decoration:none; }
+
+
+</style>
+
 </body>
 </html>
